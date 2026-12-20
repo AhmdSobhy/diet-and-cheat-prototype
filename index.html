@@ -2354,7 +2354,7 @@ class Component extends DCLogic {
     return {
       goWeek: go('meals', { mView: 'plan' }),
       hasNext: !!next, allEaten: !next, next: next || { time: '', slot: '', dish: '', kcal: 0, summary: '', mainItems: '' },
-      mealNowLabel: next ? 'Next · ' + next.slot : '',
+      mealNowLabel: next ? next.slot : '',
       progressAria: 'Today: ' + doneCount + ' of ' + order.length + ' done. Open progress',
       isMore: S.screen === 'more', goMore: go('more'), tabMore: S.screen === 'more' || S.screen === 'weight' ? 'page' : 'false', cMore: S.screen === 'more' || S.screen === 'weight' ? 'var(--ink)' : 'var(--mu)',
       openNotif: () => this.say('Opens your notifications (3 new), the same list the app has today.'),
