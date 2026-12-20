@@ -50,7 +50,7 @@ button{touch-action:manipulation;} .mealcar::-webkit-scrollbar{display:none} but
 </style>
 <script>(function(){var sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(sa)document.documentElement.className+=' sa';if(!sa){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, user-scalable=no');}})();</script>
 <style>html,body{height:100%;min-height:100%}@media (max-width:599px){#app{position:fixed;top:0;left:0;right:0;bottom:auto;height:100vh;height:100dvh;padding-bottom:calc(env(safe-area-inset-bottom) * .4)}html.sa #app{top:0;bottom:0;height:auto}}</style>
-<script>(function(){var V='20261220182336';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
+<script>(function(){var V='20261220182527';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
 </head>
 <body>
 <div id="app"></div>
@@ -59,7 +59,7 @@ button{touch-action:manipulation;} .mealcar::-webkit-scrollbar{display:none} but
 <div class="mainscroll" style="flex: 1; min-height: 0; overflow-y: auto; padding-bottom: {{navH}}px; box-sizing: border-box; scroll-padding-bottom: {{navH}}px">
 
 <sc-if value="{{isToday}}" hint-placeholder-val="{{ true }}">
-<div class="hpage" style="min-height: 100%; box-sizing: border-box; padding: 12px 16px 10px; display: flex; flex-direction: column; justify-content: flex-start; gap: 12px">
+<div class="hpage" style="min-height: 100%; box-sizing: border-box; padding: 24px 16px 10px; display: flex; flex-direction: column; justify-content: flex-start; gap: 12px">
 
 <div style="display: flex; align-items: center; gap: 10px">
 <img src="{{logoSrc}}" alt="Diet &amp; Cheat" style="width: 34px; height: 34px; border-radius: 10px; flex: none">
