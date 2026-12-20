@@ -45,12 +45,20 @@ html,body{height:100%;margin:0;background:#000;overscroll-behavior:none}
 body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 #app{position:fixed;inset:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;background:#000}
 #app>div{height:100%}
-button{touch-action:manipulation;} .mealcar::-webkit-scrollbar{display:none} button{-webkit-user-select:none;user-select:none}
+button{touch-action:manipulation;} .mealcar::-webkit-scrollbar{display:none}
+.wo-fab{display:flex;justify-content:flex-end;opacity:0;transform:translateY(14px) scale(.92);transform-origin:right bottom;transition:opacity .22s ease,transform .22s ease}
+.wo-fab>button{width:auto!important;height:52px!important;border-radius:26px!important;padding:0 6px 0 18px!important;gap:10px!important;pointer-events:none!important;box-shadow:0 6px 16px rgba(255,0,0,.25)!important}
+.wo-fab .wo-meta{display:none!important}
+.wo-fab>button>span:first-child>span{font-size:15px!important}
+.wo-fab>button>span:last-child{width:40px!important;height:40px!important}
+body.wo-past .wo-fab{opacity:1;transform:none}
+body.wo-past .wo-fab>button{pointer-events:auto!important}
+ button{-webkit-user-select:none;user-select:none}
 @media (min-width:600px){#app{inset:auto;left:50%;top:50%;width:390px;height:min(844px,calc(100vh - 40px));transform:translate(-50%,-50%);border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #19191B,0 30px 80px rgba(0,0,0,.6)} body{background:#0D0D0D}}
 </style>
 <script>(function(){var sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(sa){document.documentElement.className+=' sa';var fh=function(){var h=Math.max(window.innerHeight,(screen.width<screen.height)===(window.innerWidth<window.innerHeight)?screen.height:screen.width);document.documentElement.style.setProperty('--fullh',h+'px')};fh();addEventListener('resize',fh);addEventListener('orientationchange',function(){setTimeout(fh,300)});}if(!sa){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, user-scalable=no');}})();</script>
 <style>html,body{height:100%;min-height:100%}html,body{height:100%;margin:0;background:#000;overflow:hidden}#app,html.sa #app{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;max-height:none!important;transform:none!important;border-radius:0!important;box-shadow:none!important;padding-bottom:0!important}html.sa #app{position:absolute!important;bottom:auto!important;height:var(--fullh,100vh)!important}.glassnav{bottom:max(10px, calc(env(safe-area-inset-bottom) - 18px))!important}.mainscroll[style*='padding-bottom: 92px']{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}.a-wo,.a-diet,.a-focus{padding-bottom:env(safe-area-inset-bottom)}</style>
-<script>(function(){var V='20261220184537';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
+<script>(function(){var V='20261220184940';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
 </head>
 <body>
 <div id="app"></div>
@@ -417,6 +425,7 @@ button{touch-action:manipulation;} .mealcar::-webkit-scrollbar{display:none} but
 </sc-if>
 
 <span style="font-size: 13px; color: var(--mu)">{{ov.meta}}</span>
+<sc-if value="{{woFull}}"><button class="wo-inline" onClick="{{woAction}}" style="margin-top: 12px; width: 100%; min-height: 52px; border-radius: 14px; border: 0; background: {{woBtnBg}}; color: {{woBtnFg}}; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg>{{woLabel}}</button></sc-if>
 </div>
 <div style="background: var(--sf); border: 1px solid var(--ln); border-radius: 16px; padding: 0 14px">
 <sc-for list="{{ovRows}}" as="e" hint-placeholder-count="7">
@@ -461,9 +470,9 @@ button{touch-action:manipulation;} .mealcar::-webkit-scrollbar{display:none} but
 </div>
 </div>
 </sc-if>
-<div class="a-wo" style="position: sticky; bottom: 0; padding: 8px 14px 12px; margin-top: 4px; pointer-events: none">
+<div class="a-wo {{woFabCls}}" style="position: sticky; bottom: 0; padding: 8px 14px 12px; margin-top: 4px; pointer-events: none">
 <button onClick="{{woAction}}" style="pointer-events: auto; width: 100%; height: 64px; border-radius: 32px; border: 0; background: {{woBtnBg}}; color: {{woBtnFg}}; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 22px; box-shadow: {{woBtnShadow}}; text-align: left">
-<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 700; font-size: 17px; line-height: 1.2">{{woLabel}}</span><span style="display: block; font-size: 12px; font-weight: 500; opacity: .8; margin-top: 1px">{{woMeta}}</span></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 700; font-size: 17px; line-height: 1.2">{{woLabel}}</span><span class="wo-meta" style="display: block; font-size: 12px; font-weight: 500; opacity: .8; margin-top: 1px">{{woMeta}}</span></span>
 <span style="width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg></span>
 </button>
 </div>
@@ -2419,7 +2428,7 @@ class Component extends DCLogic {
           planRows: L.map((e, i) => { const open = S.planOpen === i; return { n: i + 1, name: e[0], img: exImg(e), plan: (e[1] === 'Warm-up' ? '1 round · about 5 min' : e[2] + ' sets × 10–12 · rest ' + mmss(S.restSec)), sets: e[2], last: e[3] ? e[3] + ' kg' : 'Body weight', alts: e[5].length ? e[5].map((a) => a[0]).join(', ') : 'none, your coach keeps this one fixed', open: open ? 'true' : '', rot: open ? 90 : 0, sep: i === L.length - 1 ? 'transparent' : 'var(--ln)', toggle: () => this.setState({ planOpen: open ? null : i }), play: () => this.say('Plays the coach\u2019s form video, like the app does today.') }; }) }; })(),
       navH: showTabs ? 92 : 0, showTabs, cToday: tabC('today'), cMeals: tabC('meals'), cWorkout: tabC('workout'), cProgress: tabC('progress'),
       tabToday: scr === 'today' ? 'page' : 'false', tabMeals: scr === 'meals' ? 'page' : 'false', tabWorkout: scr === 'workout' || scr === 'plan' ? 'page' : 'false', tabProgress: scr === 'progress' ? 'page' : 'false',
-      goToday: go('today', { editSet: null }), goMeals: go('meals', { mView: 'day', mDay: TODAY }), goWorkout: go('workout', { editSet: null }), goWorkoutTab: go('workout', { editSet: null, woFocus: false }), woFull: !S.woFocus, alwaysOn: true, sessNameV: sessName, ovIsPush: sessName === 'Push', ovIsPull: sessName === 'Pull', ovIsLeg: sessName === 'Leg', woFocusV: !!S.woFocus, woMinH: S.woFocus ? 'calc(100% - 84px)' : 'auto', goProgress: go('progress'),
+      goToday: go('today', { editSet: null }), goMeals: go('meals', { mView: 'day', mDay: TODAY }), goWorkout: go('workout', { editSet: null }), goWorkoutTab: go('workout', { editSet: null, woFocus: false }), woFull: !S.woFocus, alwaysOn: true, sessNameV: sessName, ovIsPush: sessName === 'Push', ovIsPull: sessName === 'Pull', ovIsLeg: sessName === 'Leg', woFocusV: !!S.woFocus, woFabCls: S.woFocus ? 'wo-big' : 'wo-fab', woMinH: S.woFocus ? 'calc(100% - 84px)' : 'auto', goProgress: go('progress'),
       homeMac: (() => { const e = [0, 0, 0], pl = macros(SLOTS.reduce((a, s2) => a.concat(ingsFor(TODAY, s2[0])), [])); mealRows.forEach((m) => { const l = S.logs[m.key]; if (l && l.mac) l.mac.forEach((v, i) => { e[i] += v; }); }); return [['Protein', '#34D399'], ['Carbs', '#60A5FA'], ['Fat', '#FBBF24']].map((x, i) => ({ l: x[0], c: x[1], v: Math.round(e[i]) + ' / ' + pl[i] + ' g', pct: Math.min(100, Math.round(e[i] / Math.max(1, pl[i]) * 100)) })); })(),
       weekLine: '12 weeks to go',
       logoSrc: LOGO, nutAria: 'Eaten today: ' + kcalEaten + ' of ' + kcalPlan + ' kcal. Open diet',
@@ -2830,6 +2839,19 @@ class Component extends DCLogic {
 }
 
 window.__startProto(Component, document.getElementById('tpl').content, document.getElementById('app'));
+</script>
+<script>
+/* Workout tab: the inline Start Workout turns into a small floating pill once it scrolls out of view */
+(function () {
+  function check() {
+    var b = document.querySelector('.wo-inline');
+    var past = !!b && b.getBoundingClientRect().bottom < 8;
+    document.body.classList.toggle('wo-past', past);
+  }
+  document.addEventListener('scroll', check, true);
+  window.addEventListener('resize', check);
+  setInterval(check, 400);
+})();
 </script>
 </body>
 </html>
