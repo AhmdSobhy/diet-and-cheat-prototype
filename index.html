@@ -46,7 +46,7 @@ body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 #app{position:fixed;inset:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;background:#000}
 #app>div{height:100%}
 button{touch-action:manipulation;} .mealcar::-webkit-scrollbar{display:none}
-.wo-fab{display:flex;justify-content:flex-end;opacity:0;transform:translateY(14px) scale(.92);transform-origin:right bottom;transition:opacity .22s ease,transform .22s ease}
+.wo-fab{display:flex;justify-content:flex-end;opacity:0;transform:translateY(14px) scale(.92);transform-origin:right bottom;transition:opacity .14s ease-out,transform .16s cubic-bezier(.2,.9,.3,1.2)}
 .wo-fab>button{width:auto!important;height:52px!important;border-radius:26px!important;padding:0 6px 0 18px!important;gap:10px!important;pointer-events:none!important;box-shadow:0 6px 16px rgba(255,0,0,.25)!important}
 .wo-fab .wo-meta{display:none!important}
 .wo-fab>button>span:first-child>span{font-size:15px!important}
@@ -58,7 +58,7 @@ body.wo-past .wo-fab>button{pointer-events:auto!important}
 </style>
 <script>(function(){var sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(sa){document.documentElement.className+=' sa';var fh=function(){var h=Math.max(window.innerHeight,(screen.width<screen.height)===(window.innerWidth<window.innerHeight)?screen.height:screen.width);document.documentElement.style.setProperty('--fullh',h+'px')};fh();addEventListener('resize',fh);addEventListener('orientationchange',function(){setTimeout(fh,300)});}if(!sa){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=device-width, initial-scale=1, user-scalable=no');}})();</script>
 <style>html,body{height:100%;min-height:100%}html,body{height:100%;margin:0;background:#000;overflow:hidden}#app,html.sa #app{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;max-height:none!important;transform:none!important;border-radius:0!important;box-shadow:none!important;padding-bottom:0!important}html.sa #app{position:absolute!important;bottom:auto!important;height:var(--fullh,100vh)!important}.glassnav{bottom:max(10px, calc(env(safe-area-inset-bottom) - 18px))!important}.mainscroll[style*='padding-bottom: 92px']{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}.a-wo,.a-diet,.a-focus{padding-bottom:env(safe-area-inset-bottom)}</style>
-<script>(function(){var V='20261220184940';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
+<script>(function(){var V='20261220185558';window.__siteVersion=V;var busy=0;function chk(){if(busy)return;busy=1;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=0;if(j&&j.v&&j.v!==V){var k='tried-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v);}}).catch(function(){busy=0});}chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});window.addEventListener('pageshow',function(e){if(e.persisted)chk();});})();</script>
 </head>
 <body>
 <div id="app"></div>
@@ -2841,16 +2841,32 @@ class Component extends DCLogic {
 window.__startProto(Component, document.getElementById('tpl').content, document.getElementById('app'));
 </script>
 <script>
-/* Workout tab: the inline Start Workout turns into a small floating pill once it scrolls out of view */
+/* Workout tab: the inline Start Workout turns into a small floating pill as soon as half of it scrolls under the top */
 (function () {
+  function scroller(el) {
+    for (var p = el.parentElement; p; p = p.parentElement) {
+      var o = getComputedStyle(p).overflowY;
+      if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight) return p;
+    }
+    return null;
+  }
+  var raf = 0;
   function check() {
+    raf = 0;
     var b = document.querySelector('.wo-inline');
-    var past = !!b && b.getBoundingClientRect().bottom < 8;
+    var past = false;
+    if (b) {
+      var r = b.getBoundingClientRect();
+      var sc = scroller(b);
+      var top = sc ? sc.getBoundingClientRect().top : 0;
+      past = r.top + r.height * 0.5 < top;
+    }
     document.body.classList.toggle('wo-past', past);
   }
-  document.addEventListener('scroll', check, true);
-  window.addEventListener('resize', check);
-  setInterval(check, 400);
+  function soon() { if (!raf) raf = requestAnimationFrame(check); }
+  document.addEventListener('scroll', soon, true);
+  window.addEventListener('resize', soon);
+  setInterval(check, 300);
 })();
 </script>
 </body>
