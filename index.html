@@ -261,7 +261,7 @@ button{touch-action:manipulation;} .mealcar::-webkit-scrollbar{display:none} but
 <sc-if value="{{it.swapped}}"><span style="font-size: 12px; color: var(--ac)">Alternative · plan: {{it.orig}}</span></sc-if>
 </span>
 <span style="text-align: right; flex: none"><span style="display: block; font-size: 14px; font-weight: 600">{{it.qty}}</span><span style="display: block; font-size: 12px; color: var(--mu)">{{it.kcal}} kcal</span></span>
-<sc-if value="{{it.canSwap}}"><button onClick="{{it.swap}}" aria-label="{{it.swapAria}}" style="flex: none; min-width: 56px; min-height: 40px; padding: 2px 4px; border: 0; background: none; color: var(--diet); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"></path></svg>Alternatives</button></sc-if>
+<sc-if value="{{it.canSwap}}"><button onClick="{{it.swap}}" aria-label="{{it.swapAria}}" style="flex: none; min-width: 56px; min-height: 40px; padding: 2px 4px; border: 0; background: none; color: var(--diet); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10px; font-weight: 600"><span style="width: 28px; height: 28px; border-radius: 50%; background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.35); display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"></path></svg></span>Alternatives</button></sc-if>
 <sc-if value="{{it.noSwap}}"><span style="min-width: 56px; flex: none"></span></sc-if>
 </div>
 </sc-for>
@@ -313,7 +313,7 @@ button{touch-action:manipulation;} .mealcar::-webkit-scrollbar{display:none} but
 <span style="width: 76px; font-size: 12px; color: var(--mu); flex: none">{{m.slot}}</span>
 <span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600">{{m.dish}}</span>
 <sc-if value="{{m.swapped}}"><span style="font-size: 10px; font-weight: 700; color: var(--diet)">CHANGED</span></sc-if>
-<span style="font-size: 10px; font-weight: 600; color: {{m.actFg}}; min-width: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex: none"><sc-if value="{{m.canSw}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"></path></svg></sc-if>{{m.action}}</span>
+<span style="font-size: 10px; font-weight: 600; color: {{m.actFg}}; min-width: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex: none"><sc-if value="{{m.canSw}}"><span style="width: 28px; height: 28px; border-radius: 50%; background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.35); display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"></path></svg></span></sc-if>{{m.action}}</span>
 </button>
 </sc-for>
 </div>
@@ -354,7 +354,7 @@ button{touch-action:manipulation;} .mealcar::-webkit-scrollbar{display:none} but
 </span>
 <span style="font-size: 14px; font-weight: 600; color: {{it.fg}}">{{it.qty}}</span>
 </button>
-<sc-if value="{{it.canSwap}}"><button onClick="{{it.swap}}" aria-label="Alternatives for {{it.name}}" style="min-width: 56px; min-height: 40px; border: 0; background: none; color: var(--diet); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex: none; padding: 2px 4px; font-size: 10px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"></path></svg>Alternatives</button></sc-if>
+<sc-if value="{{it.canSwap}}"><button onClick="{{it.swap}}" aria-label="Alternatives for {{it.name}}" style="min-width: 56px; min-height: 40px; border: 0; background: none; color: var(--diet); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex: none; padding: 2px 4px; font-size: 10px; font-weight: 600"><span style="width: 28px; height: 28px; border-radius: 50%; background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.35); display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"></path></svg></span>Alternatives</button></sc-if>
 </div>
 </sc-for>
 </div>
