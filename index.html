@@ -256,7 +256,7 @@ button{touch-action:manipulation;} .mealcar::-webkit-scrollbar{display:none} but
 <sc-if value="{{it.hasImg}}"><img src="{{it.img}}" alt="" style="width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: #FFFFFF; flex: none"></sc-if><sc-if value="{{it.noImg}}"><span style="width: 44px; height: 44px; border-radius: 10px; background: var(--sf2); color: var(--mu); display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3"></path><path d="M18 21V3c-2 0-4 3-4 7s2 5 4 5"></path></svg></span></sc-if>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
 <span style="font-size: 14px; font-weight: 600">{{it.name}}</span>
-<sc-if value="{{it.hasNote}}"><span style="font-size: 12px; color: var(--mu2); display: flex; gap: 4px; align-items: flex-start"><span style="color: var(--ac); font-weight: 700">Coach:</span>{{it.note}}</span></sc-if>
+
 <span class="ar" lang="ar" dir="rtl" style="font-size: 13px; color: var(--mu); text-align: left">{{it.ar}}</span>
 <sc-if value="{{it.swapped}}"><span style="font-size: 12px; color: var(--ac)">Alternative · plan: {{it.orig}}</span></sc-if>
 </span>
