@@ -221,12 +221,8 @@ button{touch-action:manipulation;} .mealcar::-webkit-scrollbar{display:none} but
 </div>
 </sc-for>
 </div>
-<div class="mealcar" role="list" aria-label="Today's meals" style="display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px; scrollbar-width: none">
-<sc-for list="{{dayMeals}}" as="m" hint-placeholder-count="4"><button onClick="{{m.jump}}" role="listitem" style="flex: none; scroll-snap-align: start; min-width: 108px; padding: 10px 12px; border-radius: 14px; border: 1px solid {{m.chipBd}}; background: {{m.chipBg}}; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; text-align: left; color: var(--ink)">
-<span style="display: flex; align-items: center; justify-content: space-between; width: 100%"><span style="width: 30px; height: 30px; border-radius: 9px; background: rgba(16,185,129,.12); display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.ic}}"></path></svg></span><sc-if value="{{m.logged}}"><span style="width: 18px; height: 18px; border-radius: 50%; background: var(--diet); color: #000; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if></span>
-<span style="font-size: 14px; font-weight: 700; white-space: nowrap">{{m.slot}}</span>
-<span style="font-size: 11px; color: var(--mu); white-space: nowrap">{{m.chipSub}}</span>
-</button></sc-for>
+<div class="mealcar" role="list" aria-label="Today's meals" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px; scrollbar-width: none">
+<sc-for list="{{dayMeals}}" as="m" hint-placeholder-count="4"><button onClick="{{m.jump}}" role="listitem" style="flex: none; height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid {{m.chipBd}}; background: {{m.chipBg}}; color: {{m.chipFg}}; font-size: 14px; font-weight: 600; white-space: nowrap">{{m.chip}}</button></sc-for>
 </div>
 <sc-for list="{{dayMeals}}" as="m" hint-placeholder-count="4">
 <div id="meal-{{m.key}}" style="position: relative; background: var(--sf); border: 1px solid {{m.border}}; border-radius: 16px; overflow: hidden; scroll-margin-top: 12px">
@@ -1853,7 +1849,7 @@ class Component extends DCLogic {
       else if (swappedMeal || swappedIng) { tag = swappedMeal ? 'Alternative meal' : 'Alternative ingredient'; tagColor = ACC; }
       const label = slotLabel(d, s);
       return {
-        key, slot: label, time: s[2], dish: dish.name, kcal, logged: !!lg, ic: MEAL_IC[label] || MEAL_IC.Lunch, chipSub: lg ? 'Logged' : kcal + ' kcal', chipBd: open ? 'var(--diet)' : 'var(--ln)', chipBg: open ? 'rgba(16,185,129,.12)' : 'var(--sf)',
+        key, slot: label, time: s[2], dish: dish.name, kcal, logged: !!lg, ic: MEAL_IC[label] || MEAL_IC.Lunch, chipSub: lg ? 'Logged' : kcal + ' kcal', chip: label.replace(/ Meal$/, ''), chipBd: open ? 'rgba(16,185,129,.5)' : 'var(--ln)', chipBg: open ? 'rgba(16,185,129,.12)' : 'var(--sf)', chipFg: open ? 'var(--diet)' : 'var(--mu2)',
         jump: () => { this.setState({ open: key, mDay: d }); setTimeout(() => { const el = document.getElementById('meal-' + key); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); }, open, closed: !open, chevAria: (open ? 'Close ' : 'Open ') + label, rot: open ? 90 : 0,
         ring: lg ? ACC : 'var(--ln)', fill: lg ? ACC : 'transparent', border: open ? ACC : 'var(--ln)',
         hasTag: !!tag, tag, tagColor,
