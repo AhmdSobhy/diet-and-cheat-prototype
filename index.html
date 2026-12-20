@@ -45,7 +45,7 @@ html,body{height:100%;margin:0;background:#000;overscroll-behavior:none}
 body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 #app{position:fixed;inset:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;background:#000}
 #app>div{height:100%}
-button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button{touch-action:manipulation;} .mealcar::-webkit-scrollbar{display:none} button{-webkit-user-select:none;user-select:none}
 @media (min-width:600px){#app{inset:auto;left:50%;top:50%;width:390px;height:min(844px,calc(100vh - 40px));transform:translate(-50%,-50%);border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #19191B,0 30px 80px rgba(0,0,0,.6)} body{background:#0D0D0D}}
 </style>
 </head>
@@ -221,8 +221,15 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 </div>
 </sc-for>
 </div>
+<div class="mealcar" role="list" aria-label="Today's meals" style="display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px; scrollbar-width: none">
+<sc-for list="{{dayMeals}}" as="m" hint-placeholder-count="4"><button onClick="{{m.jump}}" role="listitem" style="flex: none; scroll-snap-align: start; min-width: 108px; padding: 10px 12px; border-radius: 14px; border: 1px solid {{m.chipBd}}; background: {{m.chipBg}}; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; text-align: left; color: var(--ink)">
+<span style="display: flex; align-items: center; justify-content: space-between; width: 100%"><span style="width: 30px; height: 30px; border-radius: 9px; background: rgba(16,185,129,.12); display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.ic}}"></path></svg></span><sc-if value="{{m.logged}}"><span style="width: 18px; height: 18px; border-radius: 50%; background: var(--diet); color: #000; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if></span>
+<span style="font-size: 14px; font-weight: 700; white-space: nowrap">{{m.slot}}</span>
+<span style="font-size: 11px; color: var(--mu); white-space: nowrap">{{m.chipSub}}</span>
+</button></sc-for>
+</div>
 <sc-for list="{{dayMeals}}" as="m" hint-placeholder-count="4">
-<div style="position: relative; background: var(--sf); border: 1px solid {{m.border}}; border-radius: 16px; overflow: hidden">
+<div id="meal-{{m.key}}" style="position: relative; background: var(--sf); border: 1px solid {{m.border}}; border-radius: 16px; overflow: hidden; scroll-margin-top: 12px">
 <div style="display: flex; align-items: center; padding-left: 6px">
 <button onClick="{{m.quickAte}}" aria-label="{{m.ateAria}}" aria-pressed="{{m.loggedS}}" disabled="{{m.cantLog}}" style="width: 48px; height: 64px; border: 0; background: none; padding: 0; display: flex; align-items: center; justify-content: center; flex: none; opacity: {{m.circleOp}}">
 <span style="width: 30px; height: 30px; border-radius: 50%; border: 2px solid {{m.ring}}; background: {{m.fill}}; color: var(--on); display: flex; align-items: center; justify-content: center; box-sizing: border-box">
@@ -231,14 +238,14 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 </button>
 <button onClick="{{m.toggle}}" aria-expanded="{{m.open}}" style="flex: 1; min-width: 0; display: flex; gap: 12px; align-items: center; padding: 14px 4px 14px 2px; background: none; border: 0; text-align: left; min-height: 64px">
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
-<span style="font-size: 12px; color: var(--mu); font-weight: 500">{{m.time}} · {{m.slot}}</span>
+<span style="font-size: 12px; color: var(--diet); font-weight: 700; letter-spacing: 0.02em">{{m.slot}}</span>
 <span style="font-weight: 600; font-size: 15px">{{m.dish}}</span>
 <span style="font-size: 12px; color: var(--mu)">{{m.kcal}} kcal</span>
 <sc-if value="{{m.hasTag}}"><span style="font-size: 12px; font-weight: 600; color: {{m.tagColor}}">{{m.tag}}</span></sc-if>
 </span>
 <sc-if value="{{m.closed}}"><span style="display: flex; flex: none"><sc-for list="{{m.pics}}" as="pc"><img src="{{pc.src}}" alt="" style="width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--sf); margin-left: {{pc.ml}}; position: relative; z-index: {{pc.z}}; object-fit: cover; background: #FFFFFF; box-sizing: border-box"></sc-for></span></sc-if>
 </button>
-<sc-if value="{{m.open}}"><button onClick="{{m.swapMeal}}" style="position: absolute; top: 10px; right: 14px; z-index: 1; height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(245,138,41,.45); background: rgba(245,138,41,.08); color: var(--brand); font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"></path></svg>Swap Meal</button></sc-if>
+
 <button onClick="{{m.toggle}}" aria-label="{{m.chevAria}}" style="width: 40px; min-height: 64px; border: 0; background: none; padding: 0 12px 0 0; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="color: var(--mu); transform: rotate({{m.rot}}deg); flex: none"><path d="M9 6l6 6-6 6"></path></svg></button>
 </div>
 <sc-if value="{{m.open}}">
@@ -255,11 +262,11 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 <span style="font-size: 14px; font-weight: 600">{{it.name}}</span>
 <sc-if value="{{it.hasNote}}"><span style="font-size: 12px; color: var(--mu2); display: flex; gap: 4px; align-items: flex-start"><span style="color: var(--ac); font-weight: 700">Coach:</span>{{it.note}}</span></sc-if>
 <span class="ar" lang="ar" dir="rtl" style="font-size: 13px; color: var(--mu); text-align: left">{{it.ar}}</span>
-<sc-if value="{{it.swapped}}"><span style="font-size: 12px; color: var(--ac)">Swapped · plan: {{it.orig}}</span></sc-if>
+<sc-if value="{{it.swapped}}"><span style="font-size: 12px; color: var(--ac)">Alternative · plan: {{it.orig}}</span></sc-if>
 </span>
 <span style="text-align: right; flex: none"><span style="display: block; font-size: 14px; font-weight: 600">{{it.qty}}</span><span style="display: block; font-size: 12px; color: var(--mu)">{{it.kcal}} kcal</span></span>
-<sc-if value="{{it.canSwap}}"><button onClick="{{it.swap}}" aria-label="{{it.swapAria}}" style="min-width: 60px; min-height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--ln); background: var(--bg); font-size: 13px; font-weight: 600; flex: none; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"></path></svg>Swap</button></sc-if>
-<sc-if value="{{it.noSwap}}"><span style="min-width: 60px; flex: none"></span></sc-if>
+<sc-if value="{{it.canSwap}}"><button onClick="{{it.swap}}" aria-label="{{it.swapAria}}" style="flex: none; min-width: 56px; min-height: 40px; padding: 2px 4px; border: 0; background: none; color: var(--diet); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"></path></svg>Alternatives</button></sc-if>
+<sc-if value="{{it.noSwap}}"><span style="min-width: 56px; flex: none"></span></sc-if>
 </div>
 </sc-for>
 <button onClick="{{m.openNut}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 4px; border: 0; border-top: 1px solid var(--ln); background: none; text-align: left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--diet)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M21 12a9 9 0 1 1-9-9v9z"></path><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"></path></svg><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">Nutrition details</span><span style="font-size: 12px; color: var(--mu)">Vitamins, minerals, fiber</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="color: var(--mu); flex: none"><path d="M9 6l6 6-6 6"></path></svg></button>
@@ -297,7 +304,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 
 <sc-if value="{{isPlanView}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<div style="background: var(--sf2); border-radius: 14px; padding: 12px 14px; font-size: 13px; color: var(--mu)">Suggested for you from your intake: 4 meals a day, about {{kcalTarget}} kcal, without the foods you excluded. Swap anything here once a week and it stays saved.</div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 0 2px"><span class="h" style="font-size: 18px; font-weight: 700">Your meals this week</span><span style="font-size: 13px; color: var(--mu)">Tap any meal to change it</span></div>
 <sc-for list="{{planDays}}" as="d" hint-placeholder-count="7">
 <div style="background: var(--sf); border: 1px solid {{d.border}}; border-radius: 16px; padding: 12px 14px 6px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 4px">
@@ -307,10 +314,10 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 <sc-for list="{{d.meals}}" as="m" hint-placeholder-count="4">
 <button onClick="{{m.swap}}" disabled="{{m.past}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 44px; border: 0; border-top: 1px solid var(--ln); background: none; padding: 0; text-align: left">
 <img src="{{m.pic}}" alt="" style="width: 32px; height: 32px; border-radius: 8px; object-fit: cover; background: #FFFFFF; flex: none">
-<span style="width: 66px; font-size: 12px; color: var(--mu); flex: none">{{m.slot}}</span>
+<span style="width: 76px; font-size: 12px; color: var(--mu); flex: none">{{m.slot}}</span>
 <span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600">{{m.dish}}</span>
-<sc-if value="{{m.swapped}}"><span style="font-size: 11px; font-weight: 700; color: var(--ac)">SWAPPED</span></sc-if>
-<span style="font-size: 12px; color: var(--mu); min-width: 44px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; flex: none"><sc-if value="{{m.canSw}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"></path></svg></sc-if>{{m.action}}</span>
+<sc-if value="{{m.swapped}}"><span style="font-size: 10px; font-weight: 700; color: var(--diet)">CHANGED</span></sc-if>
+<span style="font-size: 10px; font-weight: 600; color: {{m.actFg}}; min-width: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex: none"><sc-if value="{{m.canSw}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"></path></svg></sc-if>{{m.action}}</span>
 </button>
 </sc-for>
 </div>
@@ -351,12 +358,12 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 </span>
 <span style="font-size: 14px; font-weight: 600; color: {{it.fg}}">{{it.qty}}</span>
 </button>
-<sc-if value="{{it.canSwap}}"><button onClick="{{it.swap}}" aria-label="Swap {{it.name}}" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--ln); background: var(--bg); color: var(--ac); display: flex; align-items: center; justify-content: center; flex: none; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"></path></svg></button></sc-if>
+<sc-if value="{{it.canSwap}}"><button onClick="{{it.swap}}" aria-label="Alternatives for {{it.name}}" style="min-width: 56px; min-height: 40px; border: 0; background: none; color: var(--diet); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex: none; padding: 2px 4px; font-size: 10px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"></path></svg>Alternatives</button></sc-if>
 </div>
 </sc-for>
 </div>
 </sc-for>
-<div style="font-size: 13px; color: var(--mu)">Built from the week's plan, including your swaps. Swap a meal and the list updates.</div>
+<div style="font-size: 13px; color: var(--mu)">Built from your week plan, with your alternatives.</div>
 </div>
 </sc-if>
 </div>
@@ -1226,7 +1233,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 <div style="background: var(--sf); border-radius: 22px 22px 0 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 10px; max-height: 640px; overflow-y: auto">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
 <div>
-<h2 class="h" style="margin: 0; font-size: 22px">Swap {{ss.name}}</h2>
+<h2 class="h" style="margin: 0; font-size: 22px">Alternatives for {{ss.name}}</h2>
 <div style="font-size: 14px; color: var(--mu); margin-top: 4px">For the {{ss.days}} on this list, with the amount set to the same calories.</div>
 </div>
 <button onClick="{{closeShopSwap}}" aria-label="Close" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--sf2); flex: none; font-size: 18px">×</button>
@@ -1249,7 +1256,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 <div style="background: var(--sf); border-radius: 22px 22px 0 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 10px; max-height: 640px; overflow-y: auto">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
 <div>
-<h2 class="h" style="margin: 0; font-size: 22px; text-transform: capitalize">Swap {{sheet.name}}</h2>
+<h2 class="h" style="margin: 0; font-size: 22px">Alternatives for {{sheet.name}}</h2>
 <div style="font-size: 14px; color: var(--mu); margin-top: 4px">{{sheet.meal}} · same calories</div>
 </div>
 <button onClick="{{closeSheet}}" aria-label="Close" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--sf2); flex: none; font-size: 18px">×</button>
@@ -1276,7 +1283,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 <div style="background: var(--sf); border-radius: 22px 22px 0 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
 <div>
-<h2 class="h" style="margin: 0; font-size: 22px; text-transform: capitalize">Swap {{mealSheet.slot}}</h2>
+<h2 class="h" style="margin: 0; font-size: 22px">Alternatives for {{mealSheet.slot}}</h2>
 <div style="font-size: 14px; color: var(--mu); margin-top: 4px">{{mealSheet.day}} · same calories as your plan</div>
 </div>
 <button onClick="{{closeMealSheet}}" aria-label="Close" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--sf2); flex: none; font-size: 18px">×</button>
@@ -1603,7 +1610,8 @@ const DISHES = {
 // Suggested week (Sun → Sat). Today is always the coach's real plan (the 'a' dishes); other days rotate variations of the same foods.
 const ROT = {};
 ['m1', 'm2', 'pre', 'm4'].forEach((k) => Object.defineProperty(ROT, k, { get: () => [0, 1, 2, 3, 4, 5, 6].map((d) => k + ['a', 'b', 'a', 'c', 'a', 'b', 'c'][(d - TODAY + 7) % 7]) }));
-const SLOTS = [['m1', 'Meal 1', '08:00'], ['m2', 'Meal 2', '13:00'], ['pre', 'pre-wo Meal', '17:00'], ['m4', 'Meal 4', '21:00']];
+const SLOTS = [['m1', 'Breakfast', '08:00'], ['m2', 'Lunch', '13:00'], ['pre', 'Pre-workout Meal', '17:00'], ['m4', 'Dinner', '21:00']]; // times only decide which meal is next; never shown
+const MEAL_IC = { Breakfast: 'M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v3M10 2v3M14 2v3', Lunch: 'M3 11h18a9 9 0 0 1-18 0zM12 11V7M8 4c0 1 1 1 1 2M16 4c0 1-1 1-1 2', 'Pre-workout Meal': 'M13 2L3 14h9l-1 8 10-12h-9l1-8z', Snack: 'M12 7c-3-2-7 0-7 5s3 9 5 9c1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-4 5-9s-4-7-7-5zM12 7c0-2 1-4 3-4', Dinner: 'M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z' };
 const CATS = ['Protein', 'Carbs', 'Dairy', 'Fruit & veg', 'Pantry'];
 const EXTRAS = [['dates', 'Dates', 30], ['banana', 'Banana', 100], ['juice', 'Juice', 250], ['sweets', 'Dessert', 1]];
 const IMG_DIR = './img/';
@@ -1818,7 +1826,7 @@ class Component extends DCLogic {
     // ---------- meals ----------
     const schedM = schedule(S.order, S.plan);
     const mk = (d, slot) => d + '-' + slot;
-    const slotLabel = (d, s) => (s[0] === 'pre' && (schedM[d] === 'Rest' || schedM[d] === 'Skipped') ? 'Meal 3' : s[1]);
+    const slotLabel = (d, s) => (s[0] === 'pre' && (schedM[d] === 'Rest' || schedM[d] === 'Skipped') ? s[1] : s[1]);
     const ingsFor = (d, slot) => {
       const sw = S.ingSw[mk(d, slot)] || {};
       return dishIngs(S.menu[d][slot]).map((ing, k) => {
@@ -1842,10 +1850,11 @@ class Component extends DCLogic {
       let tag = '', tagColor = 'var(--mu)';
       if (lg && lg.other) { tag = 'Ate something else · ' + lg.kcal + ' kcal'; tagColor = 'var(--ch)'; }
       else if (lg && lg.changed) { tag = 'Logged with changes · ' + lg.kcal + ' kcal'; tagColor = 'var(--ch)'; }
-      else if (swappedMeal || swappedIng) { tag = swappedMeal ? 'Swapped meal' : 'Ingredient swapped'; tagColor = ACC; }
+      else if (swappedMeal || swappedIng) { tag = swappedMeal ? 'Alternative meal' : 'Alternative ingredient'; tagColor = ACC; }
       const label = slotLabel(d, s);
       return {
-        key, slot: label, time: s[2], dish: dish.name, kcal, logged: !!lg, open, closed: !open, chevAria: (open ? 'Close ' : 'Open ') + label, rot: open ? 90 : 0,
+        key, slot: label, time: s[2], dish: dish.name, kcal, logged: !!lg, ic: MEAL_IC[label] || MEAL_IC.Lunch, chipSub: lg ? 'Logged' : kcal + ' kcal', chipBd: open ? 'var(--diet)' : 'var(--ln)', chipBg: open ? 'rgba(16,185,129,.12)' : 'var(--sf)',
+        jump: () => { this.setState({ open: key, mDay: d }); setTimeout(() => { const el = document.getElementById('meal-' + key); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); }, open, closed: !open, chevAria: (open ? 'Close ' : 'Open ') + label, rot: open ? 90 : 0,
         ring: lg ? ACC : 'var(--ln)', fill: lg ? ACC : 'transparent', border: open ? ACC : 'var(--ln)',
         hasTag: !!tag, tag, tagColor,
         summary: ings.map((x) => I[x.key][0] + ' ' + fmtQty(x.key, x.amt)).join(' · '),
@@ -1857,7 +1866,7 @@ class Component extends DCLogic {
           img: imgOf(x.key), hasImg: !!imgOf(x.key), noImg: !imgOf(x.key), note: I[x.key][10] || '', hasNote: !!I[x.key][10],
           name: I[x.key][0], ar: I[x.key][1], qty: fmtQty(x.key, x.amt), kcal: kcalOf(x.key, x.amt),
           swapped: !!x.orig, orig: x.orig ? I[x.orig][0] : '',
-          canSwap: x.alts.length > 0, noSwap: x.alts.length === 0, swapAria: 'Swap ' + I[x.key][0],
+          canSwap: x.alts.length > 0, noSwap: x.alts.length === 0, swapAria: 'Alternatives for ' + I[x.key][0],
           swap: () => this.setState({ sheet: { d, slot, k: x.k } })
         })),
         prep: dish.prep.map((t) => ({ t })), prepTime: dish.time, prepOpen, prepRot: prepOpen ? 90 : 0,
@@ -1931,7 +1940,7 @@ class Component extends DCLogic {
     const order = hasWorkoutToday ? ['m1', 'm2', 'pre', 'wo', 'm4'] : ['m1', 'm2', 'pre', 'm4'];
     const segments = order.map((k) => ({ bg: (k === 'wo' ? workoutDone : S.logs[TODAY + '-' + k]) ? (k === 'wo' ? 'var(--wo)' : 'var(--diet)') : 'var(--sf2)' }));
     const doneCount = loggedCount + (workoutDone ? 1 : 0);
-    const progressNote = next ? 'Next: ' + next.slot + ' at ' + next.time + (hasWorkoutToday && !workoutDone ? ' · ' + sessName + ' after the pre-workout meal' : '') : (workoutDone || !hasWorkoutToday ? 'Everything for today is done.' : 'All meals eaten · ' + sessName + ' still to do');
+    const progressNote = next ? 'Next: ' + next.slot + (hasWorkoutToday && !workoutDone ? ' · ' + sessName + ' after the pre-workout meal' : '') : (workoutDone || !hasWorkoutToday ? 'Everything for today is done.' : 'All meals eaten · ' + sessName + ' still to do');
 
     const schedDays = DAYS.map((d, i) => ({
       d: d[0], n: d[1], s: sched[i],
@@ -2189,7 +2198,7 @@ class Component extends DCLogic {
         return {
           slot: slotLabel(d, s), dish: DISHES[S.menu[d][s[0]]].name, swapped, past: d < TODAY,
           pic: imgOf(ingsFor(d, s[0]).find((x) => imgOf(x.key)).key),
-          action: d < TODAY ? 'Eaten' : 'Swap', canSw: !(d < TODAY),
+          action: d < TODAY ? 'Eaten' : 'Alternatives', canSw: !(d < TODAY), actFg: d < TODAY ? 'var(--mu)' : 'var(--diet)',
           swap: () => { if (d >= TODAY) this.setState({ mealSheet: { d, slot: s[0] } }); }
         };
       });
@@ -2220,7 +2229,7 @@ class Component extends DCLogic {
     const endD = shopN - 1;
     const boughtN = Object.keys(S.bought).filter((k) => totals[k]).length;
     const shopPct = shopTotal ? Math.round(boughtN / shopTotal * 100) : 0;
-    const shop = { range: DAYS[0][0] + ' ' + DAYS[0][1] + ' – ' + DAYS[endD][0] + ' ' + DAYS[endD][1] + ' · this plan week, with your swaps', bought: boughtN, total: shopTotal, left: shopTotal - boughtN, groups, days: shopN + (shopN === 1 ? ' day' : ' days'), pct: shopPct,
+    const shop = { range: DAYS[0][0] + ' ' + DAYS[0][1] + ' – ' + DAYS[endD][0] + ' ' + DAYS[endD][1] + ' · your week plan', bought: boughtN, total: shopTotal, left: shopTotal - boughtN, groups, days: shopN + (shopN === 1 ? ' day' : ' days'), pct: shopPct,
       ring: 'conic-gradient(var(--ac) 0 ' + shopPct + '%, var(--sf2) ' + shopPct + '% 100%)',
       less: () => this.setState({ shopDays: Math.max(1, shopN - 1) }), more: () => this.setState({ shopDays: Math.min(7, shopN + 1) }),
       share: () => this.say('Shares the list as text, to WhatsApp or anywhere.') };
@@ -2245,18 +2254,18 @@ class Component extends DCLogic {
             if (oi === 0) delete m[k]; else m[k] = ik;
             all[key] = m;
             this.setState({ ingSw: all, sheet: null });
-            this.say(oi === 0 ? 'Back to ' + I[ing[0]][0].toLowerCase() + ' from your plan.' : I[ing[0]][0] + ' swapped for ' + I[ik][0].toLowerCase() + ', saved for ' + dTitle(d).split(',')[0].toLowerCase() + '.');
+            this.say(oi === 0 ? 'Back to ' + I[ing[0]][0].toLowerCase() + ' from your plan.' : I[ik][0] + ' instead of ' + I[ing[0]][0].toLowerCase() + ', saved for ' + dTitle(d).split(',')[0].toLowerCase() + '.');
           }
         };
       });
-      sheet = { name: I[ing[0]][0].toLowerCase(), meal: dTitle(d) + ' · ' + slotLabel(d, SLOTS.find((s) => s[0] === slot)), opts, footer: 'Saved to your week. Your shopping list updates too.' };
+      sheet = { name: I[ing[0]][0], meal: dTitle(d) + ' · ' + slotLabel(d, SLOTS.find((s) => s[0] === slot)), opts, footer: 'Saved to your week. Your shopping list updates too.' };
     }
     let mealSheet = { slot: '', day: '', opts: [] };
     if (S.mealSheet) {
       const d = S.mealSheet.d, slot = S.mealSheet.slot;
       const s = SLOTS.find((x) => x[0] === slot);
       mealSheet = {
-        slot: slotLabel(d, s).toLowerCase(), day: dTitle(d),
+        slot: slotLabel(d, s), day: dTitle(d),
         opts: Object.keys(DISHES).filter((id) => DISHES[id].slot === slot).map((id) => {
           const cur = S.menu[d][slot] === id;
           return {
@@ -2349,14 +2358,14 @@ class Component extends DCLogic {
     return {
       goWeek: go('meals', { mView: 'plan' }),
       hasNext: !!next, allEaten: !next, next: next || { time: '', slot: '', dish: '', kcal: 0, summary: '', mainItems: '' },
-      mealNowLabel: next ? 'Next · ' + next.slot + ' · ' + next.time : '',
+      mealNowLabel: next ? 'Next · ' + next.slot : '',
       progressAria: 'Today: ' + doneCount + ' of ' + order.length + ' done. Open progress',
       isMore: S.screen === 'more', goMore: go('more'), tabMore: S.screen === 'more' || S.screen === 'weight' ? 'page' : 'false', cMore: S.screen === 'more' || S.screen === 'weight' ? 'var(--ink)' : 'var(--mu)',
       openNotif: () => this.say('Opens your notifications (3 new), the same list the app has today.'),
       moreProfile: () => this.say('Opens your profile: details, intake answers and settings.'),
       moreTiles: [
         ['Chat with coach', '#22D3EE', 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z', '2', '2 new messages', () => this.say('Opens the chat with your coach (2 unread).')],
-        ['Shopping List', '#10B981', 'M3 6h18l-2 10H5zM8 20h.01M17 20h.01M7 6l2-3M17 6l-2-3', '', 'From your week plan, after swaps', () => this.setState({ screen: 'meals', mView: 'shop' })]
+        ['Shopping List', '#10B981', 'M3 6h18l-2 10H5zM8 20h.01M17 20h.01M7 6l2-3M17 6l-2-3', '', 'From your week plan', () => this.setState({ screen: 'meals', mView: 'shop' })]
       ].map((t) => ({ label: t[0], c: t[1], bg: t[1] + '22', icon: t[2], badge: t[3], hasBadge: !!t[3], sub: t[4], tap: t[5] })),
       moreGroups: [
         ['Track', [
@@ -2368,7 +2377,7 @@ class Component extends DCLogic {
         ]],
         ['Tools', [
           ['Add diet entry · AI scanner', '#F58A29', 'M12 5v14M5 12h14', ''],
-          ['Food swaps', '#10B981', 'M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3', '', () => this.setState({ screen: 'meals', mView: 'plan' })],
+          ['Food alternatives', '#10B981', 'M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3', '', () => this.setState({ screen: 'meals', mView: 'plan' })],
           ['AI analysis', '#A78BFA', 'M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', ''],
           ['BMR calculators (Katch, Mifflin)', '#2DD4BF', 'M6 3h12v18H6zM9 7h6M9 11h.01M12 11h.01M15 11h.01M9 15h.01M12 15h.01M15 15h.01', '']
         ]],
